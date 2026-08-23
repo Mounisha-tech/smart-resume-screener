@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Resume Screener - AI-Powered Candidate Matching</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-slate-800 bg-slate-900/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo & Title -->
+            <div class="flex items-center space-x-3">
+                <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <i class="fa-solid fa-wand-magic-sparkles text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+                        Smart Resume Screener
+                        <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-medium border border-indigo-500/30">AI Powered</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Intelligent Resume Parsing & Semantic Fit Scoring</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex items-center space-x-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+                <button onclick="switchTab('screen-tab')" id="tab-btn-screen" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-bolt"></i> Screening Studio
+                </button>
+                <button onclick="switchTab('candidates-tab')" id="tab-btn-candidates" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-users"></i> Candidate Pool <span id="nav-candidate-count" class="bg-slate-800 px-1.5 py-0.2 rounded text-[10px]">0</span>
+                </button>
+                <button onclick="switchTab('jobs-tab')" id="tab-btn-jobs" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-briefcase"></i> Job Postings
+                </button>
+                <button onclick="switchTab('docs-tab')" id="tab-btn-docs" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-book"></i> Architecture & Prompts
+                </button>
+            </nav>
+
+            <!-- External Links / Quick Actions -->
+            <div class="flex items-center space-x-3">
+                <a href="/docs" target="_blank" class="text-xs text-slate-400 hover:text-indigo-400 transition-colors flex items-center gap-1.5 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
+                    <i class="fa-solid fa-code"></i> Swagger API
+                </a>
+                <button onclick="seedSampleData()" class="text-xs bg-emerald-600/20 text-emerald-300 hover:bg-emerald-600/30 border border-emerald-500/30 px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-database"></i> Load Sample Data
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ========================================================================= -->
+        <!-- TAB 1: SCREENING STUDIO -->
+        <!-- ========================================================================= -->
+        <div id="screen-tab" class="tab-content block space-y-6">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Control Column: Job Selection & Resume Upload -->
+                <div class="lg:col-span-5 space-y-5">
+                    
+                    <!-- Card 1: Select Job Description -->
+                    <div class="glass-card rounded-2xl p-5 shadow-xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs">1</span>
+                                Select Job Description
+                            </h2>
+                            <button onclick="openNewJobModal()" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium flex items-center gap-1">
+                                <i class="fa-solid fa-plus"></i> New Job
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <select id="job-selector" onchange="onJobSelectionChange()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-indigo-500 transition-colors">
+                                <option value="">-- Choose a Target Job --</option>
+                            </select>
+
+                            <div id="selected-job-preview" class="hidden p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs space-y-2">
+                                <div class="flex justify-between items-center text-slate-300">
+                                    <span class="font-semibold text-white" id="preview-job-title"></span>
+                                    <span class="text-slate-400" id="preview-job-dept"></span>
+                                </div>
+                                <p id="preview-job-desc" class="text-slate-400 line-clamp-3 leading-relaxed"></p>
+                                <div id="preview-job-skills" class="flex flex-wrap gap-1 pt-1"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Upload Resumes -->
+                    <div class="glass-card rounded-2xl p-5 shadow-xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs">2</span>
+                                Upload Resumes (PDF / TXT)
+                            </h2>
+                            <span class="text-[11px] text-slate-400">Multi-file support</span>
+                        </div>
+
+                        <!-- Dropzone -->
+                        <div id="dropzone" class="dropzone rounded-xl p-6 text-center cursor-pointer bg-slate-900/50 hover:bg-slate-900 transition-all flex flex-col items-center justify-center gap-2">
+                            <input type="file" id="file-input" multiple accept=".pdf,.txt" class="hidden">
+                            <div class="w-12 h-12 rounded-full bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-200">Drag & drop candidate resumes here</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Supports PDF and Plain Text (.txt)</p>
+                            </div>
+                        </div>
+
+                        <!-- Selected File Queue -->
+                        <div id="upload-queue-container" class="mt-3 hidden space-y-2">
+                            <div class="flex justify-between items-center text-xs text-slate-400">
+                                <span>Queued for upload (<span id="queue-count">0</span>)</span>
+                                <button onclick="clearUploadQueue()" class="text-rose-400 hover:underline text-[11px]">Clear</button>
+                            </div>
+                            <div id="upload-queue-list" class="max-h-32 overflow-y-auto space-y-1.5 pr-1"></div>
+                            <button id="upload-btn" onclick="uploadQueuedFiles()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium py-2 rounded-xl text-xs transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-upload"></i> Process & Save to Database
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Screening Controls & Action -->
+                    <div class="glass-card rounded-2xl p-5 shadow-xl space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs">3</span>
+                                Run Evaluation
+                            </h2>
+                            <div class="text-xs text-slate-400">
+                                Min Fit: <span id="score-threshold-val" class="font-bold text-indigo-400">6.0</span>/10
+                            </div>
+                        </div>
+
+                        <!-- Score Filter Slider -->
+                        <div class="space-y-1">
+                            <input type="range" id="score-threshold-slider" min="1" max="10" step="0.5" value="6.0" oninput="onThresholdChange(this.value)" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                            <div class="flex justify-between text-[10px] text-slate-500">
+                                <span>1.0 (All Fits)</span>
+                                <span>5.0 (Moderate)</span>
+                                <span>8.0+ (Top Shortlist)</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <button id="screen-action-btn" onclick="triggerScreening()" class="w-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Run AI Match & Shortlist</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Right Results Column: Ranked Leaderboard & Justifications -->
+                <div class="lg:col-span-7 space-y-5">
+                    
+                    <!-- Stats Overview Ribbon -->
+                    <div class="grid grid-cols-4 gap-3">
+                        <div class="glass-card rounded-xl p-3.5 border border-slate-800 text-center">
+                            <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Screened</p>
+                            <p id="metric-total-screened" class="text-xl font-extrabold text-white mt-1">0</p>
+                        </div>
+                        <div class="glass-card rounded-xl p-3.5 border border-slate-800 text-center">
+                            <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Shortlisted</p>
+                            <p id="metric-shortlisted" class="text-xl font-extrabold text-emerald-400 mt-1">0</p>
+                        </div>
+                        <div class="glass-card rounded-xl p-3.5 border border-slate-800 text-center">
+                            <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Top Score</p>
+                            <p id="metric-top-score" class="text-xl font-extrabold text-indigo-400 mt-1">--</p>
+                        </div>
+                        <div class="glass-card rounded-xl p-3.5 border border-slate-800 text-center">
+                            <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Avg Score</p>
+                            <p id="metric-avg-score" class="text-xl font-extrabold text-amber-400 mt-1">--</p>
+                        </div>
+                    </div>
+
+                    <!-- Screening Results Container -->
+                    <div class="glass-card rounded-2xl p-5 shadow-xl min-h-[480px] flex flex-col">
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                            <div>
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-ranking-star text-amber-400"></i>
+                                    Candidate Leaderboard & Evaluation
+                                </h3>
+                                <p class="text-xs text-slate-400">Ranked by semantic match score (1–10) with AI justifications</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="screening-status-badge" class="hidden text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700"></span>
+                            </div>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="results-empty-state" class="flex-1 flex flex-col items-center justify-center text-center p-8 space-y-3">
+                            <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-600 text-2xl">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-300">No Screening Results Yet</h4>
+                                <p class="text-xs text-slate-500 max-w-sm mt-1">
+                                    Select a Job Description on the left, make sure resumes are loaded, and click <strong class="text-indigo-400">"Run AI Match & Shortlist"</strong>.
+                                </p>
+                            </div>
+                            <button onclick="seedSampleData()" class="text-xs bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 px-3.5 py-2 rounded-xl hover:bg-indigo-600/30 transition-colors">
+                                <i class="fa-solid fa-bolt mr-1"></i> Quick Start with Sample Data
+                            </button>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="results-loading-state" class="hidden flex-1 flex flex-col items-center justify-center text-center p-12 space-y-4">
+                            <div class="w-12 h-12 rounded-full border-2 border-indigo-500 border-t-transparent animate-spin"></div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-200">Evaluating Candidates with LLM...</p>
+                                <p class="text-xs text-slate-400 mt-1">Extracting skills, comparing experience, and generating objective justifications</p>
+                            </div>
+                        </div>
+
+                        <!-- Results List -->
+                        <div id="results-list" class="hidden mt-4 space-y-4 overflow-y-auto max-h-[600px] pr-1"></div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- TAB 2: CANDIDATE POOL (DATABASE) -->
+        <!-- ========================================================================= -->
+        <div id="candidates-tab" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-6 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                    <div>
+                        <h2 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-users text-indigo-400"></i> Stored Candidate Profiles
+                        </h2>
+                        <p class="text-xs text-slate-400">Extracted structured data stored in SQLite database</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <input type="text" id="candidate-search" oninput="filterCandidateTable()" placeholder="Search by name or skill..." class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                        <button onclick="clearAllCandidates()" class="text-xs text-rose-400 hover:text-rose-300 px-3 py-1.5 rounded-lg border border-rose-500/20 bg-rose-500/10 transition-colors">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Clear DB
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-4 overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-300">
+                        <thead class="bg-slate-900/80 text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
+                            <tr>
+                                <th class="p-3 rounded-l-lg">Candidate</th>
+                                <th class="p-3">Contact</th>
+                                <th class="p-3">Experience</th>
+                                <th class="p-3">Extracted Skills</th>
+                                <th class="p-3">Source File</th>
+                                <th class="p-3 text-right rounded-r-lg">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="candidates-table-body" class="divide-y divide-slate-800">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- TAB 3: JOB POSTINGS -->
+        <!-- ========================================================================= -->
+        <div id="jobs-tab" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Create Job Form -->
+                <div class="lg:col-span-5 glass-card rounded-2xl p-6 shadow-xl space-y-4">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-file-circle-plus text-indigo-400"></i> Create Job Description
+                    </h2>
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <label class="block text-slate-300 font-medium mb-1">Job Title *</label>
+                            <input type="text" id="job-title-input" placeholder="e.g. Senior Backend Engineer" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-medium mb-1">Department</label>
+                            <input type="text" id="job-dept-input" placeholder="e.g. Core Platform Engineering" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-medium mb-1">Key Required Skills (comma-separated)</label>
+                            <input type="text" id="job-skills-input" placeholder="e.g. Python, FastAPI, PostgreSQL, Docker" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-medium mb-1">Min Experience (Years)</label>
+                            <input type="number" id="job-exp-input" min="0" step="0.5" placeholder="e.g. 3.0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-medium mb-1">Job Description & Requirements *</label>
+                            <textarea id="job-text-input" rows="6" placeholder="Paste the job description, core responsibilities, and qualifications..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-indigo-500 leading-relaxed"></textarea>
+                        </div>
+                        <button onclick="createNewJob()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 rounded-xl transition-colors">
+                            Save Job Description
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Stored Jobs List -->
+                <div class="lg:col-span-7 glass-card rounded-2xl p-6 shadow-xl space-y-4">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-briefcase text-indigo-400"></i> Active Job Postings
+                    </h2>
+                    <div id="jobs-list-container" class="space-y-3 max-h-[600px] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- TAB 4: ARCHITECTURE & LLM PROMPTS -->
+        <!-- ========================================================================= -->
+        <div id="docs-tab" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-6 shadow-xl space-y-6">
+                <div>
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-brain text-indigo-400"></i> Architecture & LLM Design
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Overview of the parsing pipeline, LLM prompts, and scoring calibration.</p>
+                </div>
+
+                <!-- Pipeline Steps Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                        <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 font-bold">Step 1: Ingestion</span>
+                        <h4 class="font-bold text-white">Document Parsing</h4>
+                        <p class="text-slate-400 leading-relaxed">
+                            Resumes in PDF or plain text format are read and cleaned. Text is extracted using <code class="text-indigo-300">pypdf</code> with whitespace normalization.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                        <span class="px-2 py-0.5 rounded bg-violet-500/20 text-violet-400 font-bold">Step 2: Structuring</span>
+                        <h4 class="font-bold text-white">Entity Extraction</h4>
+                        <p class="text-slate-400 leading-relaxed">
+                            LLM parses unstructured text into strict JSON schema extracting candidate name, contact, technical skills array, total experience years, and education.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">Step 3: Screening</span>
+                        <h4 class="font-bold text-white">Semantic Fit & Scoring</h4>
+                        <p class="text-slate-400 leading-relaxed">
+                            LLM performs deep semantic comparison against the Job Description, calculating a calibrated 1–10 fit score, key strengths, missing gaps, and justification.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Prompt Engineering Section -->
+                <div class="space-y-4">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider">LLM Prompt Specifications</h3>
+                    
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-bold text-indigo-400">Screening System Prompt</span>
+                            <span class="text-slate-500 text-[11px]">Strict JSON Output Format</span>
+                        </div>
+                        <pre class="p-3 bg-slate-950 rounded-lg text-slate-300 text-[11px] overflow-x-auto leading-relaxed border border-slate-800">You are an experienced Technical Talent Acquisition Lead and Hiring Manager.
+Your task is to evaluate a candidate's resume profile against a given Job Description.
+
+You must provide an objective, data-backed assessment and output strictly valid JSON matching:
+{
+  "match_score": 8.5,           // 1.0 to 10.0 scale
+  "fit_level": "Strong Match",   // "Strong Match" | "Moderate Fit" | "Low Fit"
+  "skills_score": 9.0,          // 1.0 to 10.0
+  "experience_score": 8.0,      // 1.0 to 10.0
+  "strengths": ["..."],         // 2-4 matching key points
+  "missing_skills": ["..."],    // 1-4 gaps or under-qualified points
+  "justification": "..."        // 3-5 sentences providing hiring reasoning
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Resume Raw View Modal -->
+    <div id="resume-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="glass-card max-w-2xl w-full rounded-2xl p-6 border border-slate-700 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <div>
+                    <h3 id="modal-candidate-name" class="text-base font-bold text-white"></h3>
+                    <p id="modal-filename" class="text-xs text-slate-400"></p>
+                </div>
+                <button onclick="closeResumeModal()" class="text-slate-400 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto space-y-3 text-xs pr-1">
+                <div>
+                    <h4 class="font-bold text-slate-300 mb-1">Extracted Skills:</h4>
+                    <div id="modal-skills" class="flex flex-wrap gap-1"></div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-300 mb-1">Raw Parsed Text:</h4>
+                    <pre id="modal-raw-text" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 whitespace-pre-wrap leading-relaxed text-[11px]"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toast-content" class="px-4 py-3 rounded-xl text-xs font-medium shadow-2xl flex items-center gap-2 border"></div>
+    </div>
+
+    <!-- App JavaScript -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
