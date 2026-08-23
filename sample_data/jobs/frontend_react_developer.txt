@@ -1,0 +1,16 @@
+Frontend Developer (React & TypeScript)
+Department: Web Experience
+Experience: 2.5+ Years
+
+About the Role:
+We are seeking a talented Frontend Developer proficient in React, TypeScript, and modern UI libraries.
+
+Responsibilities:
+- Build interactive, accessible web applications with React and TypeScript.
+- Implement responsive design systems using Tailwind CSS.
+- Consume backend RESTful APIs and optimize frontend state management.
+
+Requirements:
+- 2.5+ years experience building interactive web applications with React and TypeScript.
+- Solid grasp of state management, responsive CSS with Tailwind CSS, and REST API integration.
+- Passion for UX/UI details and clean frontend architecture.

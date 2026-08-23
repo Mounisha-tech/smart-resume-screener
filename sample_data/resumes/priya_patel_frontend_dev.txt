@@ -1,0 +1,19 @@
+Priya Patel
+priya.patel@example.com | (555) 876-5432 | Austin, TX | github.com/priyapatel
+
+PROFESSIONAL SUMMARY
+Creative and detail-oriented Frontend Developer with 3.5 years of experience building modern, accessible, and responsive user interfaces with React, TypeScript, Tailwind CSS, and Next.js.
+
+TECHNICAL SKILLS
+React, TypeScript, JavaScript, Next.js, HTML5, CSS3, Tailwind CSS, Redux, REST API, Git, Webpack, Vite
+
+EXPERIENCE
+Frontend Developer | PixelCraft Studio (2021 - Present)
+- Built interactive customer dashboards and analytics portals with React and TypeScript.
+- Implemented sleek, mobile-first design systems using Tailwind CSS.
+- Collaborated with backend team to consume RESTful APIs and handle asynchronous states.
+Junior Web Developer | InnovateX (2020 - 2021)
+- Developed client websites using modern HTML5, CSS3, JavaScript, and React.
+
+EDUCATION
+B.S. in Software Engineering - University of Texas at Austin (2020)

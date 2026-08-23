@@ -1,0 +1,18 @@
+Senior Backend Engineer (Python & FastAPI)
+Department: Core Engineering
+Experience: 4.0+ Years
+
+About the Role:
+We are looking for a Senior Backend Engineer to design and build scalable microservices and APIs.
+
+Responsibilities:
+- Design, build, and maintain high-performance RESTful APIs using Python, FastAPI, and SQLAlchemy.
+- Architect and optimize PostgreSQL databases, query execution, and caching layers (Redis).
+- Containerize and deploy services using Docker and CI/CD pipelines.
+- Collaborate with frontend engineers to integrate cleanly with web applications.
+
+Requirements:
+- 4+ years of backend software development experience.
+- Strong proficiency in Python and FastAPI / Django.
+- Experience with relational databases (PostgreSQL), Docker, and REST API design.
+- Nice to have: Kubernetes, AWS, GraphQL, Distributed Systems.

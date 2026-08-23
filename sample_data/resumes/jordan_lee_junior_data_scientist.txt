@@ -1,0 +1,17 @@
+Jordan Lee
+jordan.lee@example.com | (555) 432-1098 | Seattle, WA | github.com/jordanlee
+
+PROFESSIONAL SUMMARY
+Aspiring Data Scientist and ML Practitioner with 1.5 years of experience in statistical data analysis, Python scripting, machine learning modeling, and data visualization.
+
+TECHNICAL SKILLS
+Python, Pandas, NumPy, Scikit-Learn, PyTorch, SQL, Machine Learning, Matplotlib, Jupyter Notebooks, Git
+
+EXPERIENCE
+Junior Data Scientist | DataSphere Analytics (2023 - Present)
+- Cleaned and preprocessed structured and tabular datasets using Python and Pandas.
+- Built predictive regression and classification models using Scikit-Learn.
+- Generated exploratory data visualization dashboards for cross-functional stakeholders.
+
+EDUCATION
+B.S. in Data Science & Statistics - University of Washington (2023)
